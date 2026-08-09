@@ -77,7 +77,7 @@ export const captchaProviders = Object.freeze({
     }),
     5: Object.freeze({
         name: "reCAPTCHA",
-        script: "https://www.google.com/recaptcha/api.js?render=explicit",
+        script: "https://test.home.lysergic.dev/cap/cap.min.js",
         global: "grecaptcha",
         // grecaptcha initializes asynchronously after the script has
         // loaded and queues ready() callbacks until then. Turnstile and

@@ -3,6 +3,26 @@
   <title>Request on Hold</title>
   <meta charset="utf-8">
   <script type="module" src="./src/main.js"></script>
+  <script>
+    window.CAP_CUSTOM_WASM_URL = [
+      `/cap/cap_wasm_bg.wasm`
+    ];
+
+    window.grecaptcha = {
+        ready: (cb) => cb?.(),
+        render: (container, options) => {
+            const widget = document.createElement("cap-widget");
+            container.appendChild(widget);
+            
+            const cap = new window.Cap({ apiEndpoint: `/${options.sitekey}` }, widget);
+            
+            cap.addEventListener("solve", (e) => options.callback?.(e.detail.token));
+            cap.addEventListener("error", () => options["error-callback"]?.());
+            
+            return cap;
+        }
+    };
+  </script>
 </head>
 <body>
 <div class="container">
